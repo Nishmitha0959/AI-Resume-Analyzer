@@ -1,25 +1,1056 @@
+
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>AI Resume Analyzer</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <div class="card">
-    <h2 class="text-center mb-4">🚀 AI Resume Analyzer</h2>
-    <form id="resumeForm">
-      <div class="mb-3">
-        <label for="resumeText" class="form-label">Paste your resume below:</label>
-        <textarea id="resumeText" class="form-control" rows="8" placeholder="e.g. Spring Boot developer with MySQL experience"></textarea>
-      </div>
-      <button type="submit" class="btn btn-custom w-100">Analyze Resume</button>
-    </form>
-    <h4 class="mt-4">Result:</h4>
-    <pre id="result"></pre>
-  </div>
 
-  <script src="script.js"></script>
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Resume Analyzer</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<header class="header">
+
+    <nav class="navbar">
+
+        <div class="logo">
+            <i class="fas fa-robot"></i>
+            <span>AI Resume Analyzer</span>
+        </div>
+
+        <ul class="nav-links">
+
+            <li><a href="#">Home</a></li>
+
+            <li><a href="#features">Features</a></li>
+
+            <li><a href="#dashboard">Dashboard</a></li>
+
+            <li><a href="#reviews">Reviews</a></li>
+
+            <li><a href="#contact">Contact</a></li>
+
+        </ul>
+
+        <div class="nav-buttons">
+
+    <button id="themeToggle" class="theme-btn">
+        🌙 Dark Mode
+    </button>
+
+    <a href="login.html" class="login-btn">
+        Login
+    </a>
+
+    <a href="signup.html" class="signup-btn">
+        Get Started
+    </a>
+
+</div>
+
+    </nav>
+
+</header>
+         
+
+<!-- ================= HERO ================= -->
+
+<section class="hero">
+
+<div class="hero-left">
+
+<div class="badge">
+
+🚀 AI Powered Resume Screening
+
+</div>
+
+<h1>
+
+Build a Resume
+
+<span>Recruiters Can't Ignore</span>
+
+</h1>
+
+<p>
+
+Upload your resume and let Artificial Intelligence
+analyze your skills, calculate ATS score,
+identify missing keywords,
+and suggest improvements instantly.
+
+</p>
+
+<div class="hero-buttons">
+
+<a href="#upload" class="primary-btn">
+
+<i class="fas fa-upload"></i>
+
+Upload Resume
+
+</a>
+
+<a href="#" class="secondary-btn">
+
+<i class="fas fa-play-circle"></i>
+
+Watch Demo
+
+</a>
+
+</div>
+
+<div class="hero-rating">
+
+★★★★★
+
+<span>
+
+Rated 4.9/5 by 50,000+ Students
+
+</span>
+
+</div>
+
+</div>
+
+<div class="hero-right">
+<img src="robot.png" alt="AI Robot">
+<div class="floating-card card1">
+
+📄 Resume Uploaded
+
+</div>
+
+<div class="floating-card card2">
+
+📊 ATS Score
+
+<strong>95%</strong>
+
+</div>
+
+<div class="floating-card card3">
+
+💡 AI Suggestions Ready
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ================= STATS ================= -->
+
+<section class="stats">
+
+<div class="stat-box">
+
+<h2>50K+</h2>
+
+<p>
+
+Resumes Analyzed
+
+</p>
+
+</div>
+
+<div class="stat-box">
+
+<h2>98%</h2>
+
+<p>
+
+ATS Accuracy
+
+</p>
+
+</div>
+
+<div class="stat-box">
+
+<h2>15K+</h2>
+
+<p>
+
+Students Placed
+
+</p>
+
+</div>
+
+<div class="stat-box">
+
+<h2>24×7</h2>
+
+<p>
+
+AI Support
+
+</p>
+
+</div>
+
+</section>
+
+<!-- ================= TRUSTED BY ================= -->
+
+<section class="companies">
+
+<h2>
+
+Trusted by Learners Preparing for Careers At
+
+</h2>
+
+<div class="company-grid">
+
+<div class="company-card">
+
+<i class="fab fa-google"></i>
+
+Google
+
+</div>
+
+<div class="company-card">
+
+<i class="fab fa-microsoft"></i>
+
+Microsoft
+
+</div>
+
+<div class="company-card">
+
+<i class="fab fa-amazon"></i>
+
+Amazon
+
+</div>
+
+<div class="company-card">
+
+Infosys
+
+</div>
+
+<div class="company-card">
+
+TCS
+
+</div>
+
+<div class="company-card">
+
+Accenture
+
+</div>
+
+</div>
+
+</section>
+
+<!-- Next Part Starts Here -->
+
+<!-- ================= FEATURES ================= -->
+
+<section class="features" id="features">
+
+<div class="section-title">
+
+<h5>OUR FEATURES</h5>
+
+<h2>Everything You Need To Build a Winning Resume</h2>
+
+<p>
+Powerful AI tools designed to help students and professionals
+create ATS-friendly resumes.
+</p>
+
+</div>
+
+<div class="feature-container">
+
+<div class="feature-card">
+
+<div class="feature-icon">
+
+<i class="fas fa-file-alt"></i>
+
+</div>
+
+<h3>Resume Parsing</h3>
+
+<p>
+
+Extracts all important information from your resume within seconds.
+
+</p>
+
+</div>
+
+<div class="feature-card">
+
+<div class="feature-icon">
+
+<i class="fas fa-chart-line"></i>
+
+</div>
+
+<h3>ATS Score</h3>
+
+<p>
+
+Calculates your ATS score based on industry standards.
+
+</p>
+
+</div>
+
+<div class="feature-card">
+
+<div class="feature-icon">
+
+<i class="fas fa-brain"></i>
+
+</div>
+
+<h3>AI Analysis</h3>
+
+<p>
+
+Gemini AI intelligently reviews your resume and provides suggestions.
+
+</p>
+
+</div>
+
+<div class="feature-card">
+
+<div class="feature-icon">
+
+<i class="fas fa-lightbulb"></i>
+
+</div>
+
+<h3>Smart Suggestions</h3>
+
+<p>
+
+Improve keywords, formatting, grammar and professional skills.
+
+</p>
+
+</div>
+
+<div class="feature-card">
+
+<div class="feature-icon">
+
+<i class="fas fa-user-check"></i>
+
+</div>
+
+<h3>Job Match</h3>
+
+<p>
+
+Compare your resume with any job description instantly.
+
+</p>
+
+</div>
+
+<div class="feature-card">
+
+<div class="feature-icon">
+
+<i class="fas fa-download"></i>
+
+</div>
+
+<h3>Download Report</h3>
+
+<p>
+
+Download a detailed AI-generated resume analysis report.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ================= UPLOAD SECTION ================= -->
+
+<section class="upload-section" id="upload">
+
+<div class="upload-left">
+
+<h2>
+
+Upload Your Resume
+
+</h2>
+
+<p>
+
+Drag & Drop your resume or choose a PDF/DOCX file.
+
+Our AI will instantly analyze your resume and generate:
+
+</p>
+
+<ul>
+
+<li>✔ ATS Score</li>
+
+<li>✔ Missing Skills</li>
+
+<li>✔ Resume Strength</li>
+
+<li>✔ Job Match Percentage</li>
+
+<li>✔ AI Suggestions</li>
+
+</ul>
+
+</div>
+
+<div class="upload-right">
+
+<div class="upload-box">
+
+<i class="fas fa-cloud-upload-alt upload-icon"></i>
+
+<h3>
+
+Drag & Drop Resume
+
+</h3>
+
+<p>
+
+or click below
+
+</p>
+
+<input
+type="file"
+id="resumeUpload"
+accept=".pdf,.doc,.docx">
+
+<button class="upload-btn">
+
+Upload Resume
+
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ================= DASHBOARD PREVIEW ================= -->
+
+<section class="dashboard-preview" id="dashboard">
+
+<div class="dashboard-left">
+
+<h2>
+
+Live AI Dashboard
+
+</h2>
+
+<p>
+
+Visualize your resume performance using AI-powered analytics.
+
+</p>
+
+</div>
+
+<div class="dashboard-right">
+
+<div class="dashboard-card">
+
+<h3>ATS Score</h3>
+
+<div class="circle">
+
+95%
+
+</div>
+
+</div>
+
+<div class="dashboard-card">
+
+<h3>Resume Match</h3>
+
+<div class="progress-bar">
+
+<div class="progress-fill" style="width:90%;">
+
+90%
+
+</div>
+
+</div>
+
+</div>
+
+<div class="dashboard-card">
+
+<h3>Skills Found</h3>
+
+<div class="skills">
+
+<span>Java</span>
+
+<span>Spring Boot</span>
+
+<span>MySQL</span>
+
+<span>HTML</span>
+
+<span>CSS</span>
+
+<span>JavaScript</span>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ================= RESUME MATCH ================= -->
+
+<section class="resume-match">
+
+<div class="match-left">
+
+<img src="dashboard.png" alt="Dashboard">
+
+</div>
+
+<div class="match-right">
+
+<h2>
+
+AI Resume Matching
+
+</h2>
+
+<p>
+
+Our AI compares your resume with the job description and highlights missing skills.
+
+</p>
+
+<div class="match-item">
+
+<span>Resume Strength</span>
+
+<div class="progress">
+
+<div class="progress-value" style="width:95%;">
+
+95%
+
+</div>
+
+</div>
+
+</div>
+
+<div class="match-item">
+
+<span>Keyword Match</span>
+
+<div class="progress">
+
+<div class="progress-value" style="width:88%;">
+
+88%
+
+</div>
+
+</div>
+
+</div>
+
+<div class="match-item">
+
+<span>Formatting</span>
+
+<div class="progress">
+
+<div class="progress-value" style="width:98%;">
+
+98%
+
+</div>
+
+</div>
+
+</div>
+
+<a href="#" class="primary-btn">
+
+Analyze Resume
+
+</a>
+
+</div>
+
+</section>
+
+<!-- ================= AI SUGGESTIONS ================= -->
+
+<section class="suggestions">
+
+<div class="section-title">
+
+<h2>
+
+AI Resume Suggestions
+
+</h2>
+
+<p>
+
+Get personalized recommendations powered by Artificial Intelligence.
+
+</p>
+
+</div>
+
+<div class="suggestion-grid">
+
+<div class="suggestion-card">
+
+<i class="fas fa-check-circle"></i>
+
+<h3>
+
+Add More Projects
+
+</h3>
+
+<p>
+
+Include real-world Java and Full Stack projects.
+
+</p>
+
+</div>
+
+<div class="suggestion-card">
+
+<i class="fas fa-check-circle"></i>
+
+<h3>
+
+Improve Skills
+
+</h3>
+
+<p>
+
+Add Docker, AWS, REST APIs and GitHub.
+
+</p>
+
+</div>
+
+<div class="suggestion-card">
+
+<i class="fas fa-check-circle"></i>
+
+<h3>
+
+Professional Summary
+
+</h3>
+
+<p>
+
+Write an impactful summary with industry keywords.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+<!-- ================= TESTIMONIALS ================= -->
+
+<section class="testimonials" id="reviews">
+
+<div class="section-title">
+
+<h5>TESTIMONIALS</h5>
+
+<h2>What Our Users Say</h2>
+
+<p>
+Thousands of students have improved their resumes using AI Resume Analyzer.
+</p>
+
+</div>
+
+<div class="testimonial-container">
+
+<div class="testimonial-card">
+
+<img src="user1.jpg" alt="User 1">
+
+<h3>Rahul Sharma</h3>
+
+<h4>Software Engineer</h4>
+
+<div class="stars">
+★★★★★
+</div>
+
+<p>
+
+"This AI Resume Analyzer increased my ATS score from
+62% to 94%. I got shortlisted by three companies."
+
+</p>
+
+</div>
+
+<div class="testimonial-card">
+
+<img src="user2.jpg" alt="User 2">
+
+<h3>Priya Patel</h3>
+
+<h4>Frontend Developer</h4>
+
+<div class="stars">
+★★★★★
+</div>
+
+<p>
+
+"The AI suggestions were extremely useful.
+The interface is clean and very professional."
+
+</p>
+
+</div>
+
+<div class="testimonial-card">
+
+<img src="user3.jpg" alt="User 3">
+
+<h3>Akash Kumar</h3>
+
+<h4>Java Developer</h4>
+
+<div class="stars">
+★★★★★
+</div>
+
+<p>
+
+"I loved the Resume Match feature.
+It helped me tailor my resume for every job."
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ================= FAQ ================= -->
+
+<section class="faq">
+
+<div class="section-title">
+
+<h5>FAQ</h5>
+
+<h2>Frequently Asked Questions</h2>
+
+</div>
+
+<div class="faq-container">
+
+<div class="faq-item">
+
+<h3>What is ATS?</h3>
+
+<p>
+
+ATS stands for Applicant Tracking System.
+Recruiters use it to filter resumes before human review.
+
+</p>
+
+</div>
+
+<div class="faq-item">
+
+<h3>How is ATS Score calculated?</h3>
+
+<p>
+
+The score is calculated based on formatting,
+keywords, readability, and relevant technical skills.
+
+</p>
+
+</div>
+
+<div class="faq-item">
+
+<h3>Can AI improve my resume?</h3>
+
+<p>
+
+Yes.
+Our AI provides smart suggestions for skills,
+projects, formatting, grammar, and keyword optimization.
+
+</p>
+
+</div>
+
+<div class="faq-item">
+
+<h3>Is this free?</h3>
+
+<p>
+
+Yes.
+Basic resume analysis is completely free.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ================= NEWSLETTER ================= -->
+
+<section class="newsletter">
+
+<div class="newsletter-content">
+
+<h2>
+
+Stay Updated 🚀
+
+</h2>
+
+<p>
+
+Get placement tips, interview questions and AI updates directly to your inbox.
+
+</p>
+
+<div class="newsletter-form">
+
+<input type="email"
+placeholder="Enter your email">
+
+<button>
+
+Subscribe
+
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ================= CONTACT ================= -->
+
+<section class="contact" id="contact">
+
+<div class="contact-left">
+
+<h2>
+
+Ready To Build Your Dream Career?
+
+</h2>
+
+<p>
+
+Start analyzing your resume today
+and increase your interview opportunities.
+
+</p>
+
+<a href="signup.html" class="primary-btn">
+
+Create Free Account
+
+</a>
+
+</div>
+
+<div class="contact-right">
+
+<img src="images/contact.png" alt="Contact">
+
+</div>
+
+</section>
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+<div class="footer-grid">
+
+<div>
+
+<h3>
+
+🤖 AI Resume Analyzer
+
+</h3>
+
+<p>
+
+AI Powered Resume Screening Platform
+for Students & Professionals.
+
+</p>
+
+</div>
+
+<div>
+
+<h3>
+
+Quick Links
+
+</h3>
+
+<ul>
+
+<li>Home</li>
+
+<li>Features</li>
+
+<li>Dashboard</li>
+
+<li>FAQ</li>
+
+<li>Contact</li>
+
+</ul>
+
+</div>
+
+<div>
+
+<h3>
+
+Technologies
+
+</h3>
+
+<ul>
+
+<li>Java</li>
+
+<li>Spring Boot</li>
+
+<li>MySQL</li>
+
+<li>Gemini AI</li>
+
+<li>HTML CSS JS</li>
+
+</ul>
+
+</div>
+
+<div>
+
+<h3>
+
+Follow Us
+
+</h3>
+
+<div class="social-icons">
+
+<i class="fab fa-facebook"></i>
+
+<i class="fab fa-instagram"></i>
+
+<i class="fab fa-linkedin"></i>
+
+<i class="fab fa-github"></i>
+
+</div>
+
+</div>
+
+</div>
+
+<hr>
+
+<p class="copyright">
+
+© 2026 AI Resume Analyzer |
+Designed & Developed by <strong>Nishmitha</strong>
+
+</p>
+
+</footer>
+
+<!-- Scroll Button -->
+
+<button id="scrollTop">
+
+<i class="fas fa-arrow-up"></i>
+
+</button>
+
+<script src="js/script.js"></script>
+
 </body>
+
 </html>

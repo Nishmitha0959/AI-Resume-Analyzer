@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AI Resume Analyzer Dashboard</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<nav class="navbar">
+
+<div class="logo">
+
+<i class="fa-solid fa-robot"></i>
+
+AI Resume Analyzer
+
+</div>
+
+<div class="nav-links">
+
+<a href="index.html">Home</a>
+
+<a href="#">Dashboard</a>
+
+<a href="login.html">Logout</a>
+
+</div>
+
+</nav>
+
+<div class="dashboard">
+
+<div class="dashboard-header">
+
+<h1>
+
+Resume Dashboard
+
+</h1>
+
+<div class="profile">
+
+<img src="images/profile.png" alt="Profile">
+
+<div>
+
+<h3>Welcome</h3>
+
+<p>Software Developer</p>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Upload Resume -->
+
+<div class="upload-container">
+
+<h2 class="upload-title">
+
+Upload Your Resume
+
+</h2>
+
+<p class="upload-subtitle">
+
+Upload PDF or DOCX Resume
+
+</p>
+
+<div class="drop-zone">
+
+<i class="fa-solid fa-cloud-arrow-up"></i>
+
+<h3>
+
+Drag & Drop Resume Here
+
+</h3>
+
+<p>
+
+or Click to Browse
+
+</p>
+
+<input
+type="file"
+id="resumeFile"
+accept=".pdf,.doc,.docx">
+
+</div>
+
+<br>
+
+<button
+class="primary-btn"
+onclick="analyzeResume()">
+
+Analyze Resume
+
+</button>
+
+</div>
+
+<br><br>
+
+<div class="dashboard-grid">
+
+<!-- ATS Score -->
+
+<div class="dashboard-card">
+
+<h2>
+
+ATS Score
+
+</h2>
+
+<div class="score-box">
+
+<div class="score-circle">
+
+<div
+class="score-inner"
+id="score">
+
+0%
+
+</div>
+
+</div>
+
+<p class="score-text">
+
+Waiting for Analysis
+
+</p>
+
+</div>
+
+</div>
+
+<!-- Skills -->
+
+<div class="dashboard-card">
+
+<h2>
+
+Skills Found
+
+</h2>
+
+<div
+class="skills"
+id="skillsFound">
+
+<div class="skill">
+
+Java
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Missing Skills -->
+
+<div class="dashboard-card">
+
+<h2>
+
+Missing Skills
+
+</h2>
+
+<div
+class="skills"
+id="missingSkills">
+
+<div class="skill missing">
+
+Spring Boot
+
+</div>
+
+<div class="skill missing">
+
+Docker
+
+</div>
+
+<div class="skill missing">
+
+AWS
+
+</div>
+
+<div class="skill missing">
+
+React
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Job Match -->
+
+<div class="dashboard-card">
+
+<div class="job-match">
+
+<h2>
+
+Job Match Score
+
+</h2>
+
+<h1 id="jobMatch">
+
+0%
+
+</h1>
+
+<span>
+
+Waiting for Analysis
+
+</span>
+
+<div class="progress">
+
+<div
+class="progress-bar"
+id="progressBar">
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- AI Suggestions -->
+
+<div class="dashboard-card">
+
+<h2>
+
+AI Suggestions
+
+</h2>
+
+<div id="suggestions">
+
+<div class="suggestion">
+
+<i class="fa-solid fa-circle-check"></i>
+
+<p>
+
+Upload your resume to receive AI suggestions.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Resume Summary -->
+
+<div class="dashboard-card">
+
+<h2>
+
+Resume Summary
+
+</h2>
+
+<textarea
+
+id="resumeText"
+
+rows="10"
+
+style="width:100%;padding:15px;border-radius:10px;border:1px solid #ddd;resize:none;"
+
+placeholder="Resume text will appear here after analysis."
+
+readonly>
+
+</textarea>
+
+</div>
+
+</div>
+
+<br><br>
+
+<center>
+
+<button class="primary-btn">
+
+<i class="fa-solid fa-download"></i>
+
+Download Report
+
+</button>
+
+</center>
+
+<br><br>
+
+<footer>
+
+<p>
+
+© 2026 AI Resume Analyzer
+
+</p>
+
+<p>
+
+Built using Java • Spring Boot • MySQL • Gemini AI
+
+</p>
+
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+
+</html>

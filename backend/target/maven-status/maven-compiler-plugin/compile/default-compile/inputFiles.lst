@@ -1,0 +1,15 @@
+D:\AI-Resume-Analyzer\backend\src\main\java\com\resumeanalyzer\controller\AuthController.java
+D:\AI-Resume-Analyzer\backend\src\main\java\com\resumeanalyzer\controller\ResumeController.java
+D:\AI-Resume-Analyzer\backend\src\main\java\com\resumeanalyzer\dto\Content.java
+D:\AI-Resume-Analyzer\backend\src\main\java\com\resumeanalyzer\dto\GeminiRequest.java
+D:\AI-Resume-Analyzer\backend\src\main\java\com\resumeanalyzer\dto\Part.java
+D:\AI-Resume-Analyzer\backend\src\main\java\com\resumeanalyzer\model\Resume.java
+D:\AI-Resume-Analyzer\backend\src\main\java\com\resumeanalyzer\model\User.java
+D:\AI-Resume-Analyzer\backend\src\main\java\com\resumeanalyzer\repository\ResumeRepository.java
+D:\AI-Resume-Analyzer\backend\src\main\java\com\resumeanalyzer\repository\UserRepository.java
+D:\AI-Resume-Analyzer\backend\src\main\java\com\resumeanalyzer\ResumeAnalyzerApplication.java
+D:\AI-Resume-Analyzer\backend\src\main\java\com\resumeanalyzer\service\AuthService.java
+D:\AI-Resume-Analyzer\backend\src\main\java\com\resumeanalyzer\service\GeminiService.java
+D:\AI-Resume-Analyzer\backend\src\main\java\com\resumeanalyzer\service\ResumeAnalyzerService.java
+D:\AI-Resume-Analyzer\backend\src\main\java\com\resumeanalyzer\service\ResumeService.java
+D:\AI-Resume-Analyzer\backend\src\main\java\com\resumeanalyzer\service\UserService.java

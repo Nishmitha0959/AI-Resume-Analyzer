@@ -2,45 +2,76 @@ package com.resumeanalyzer.controller;
 
 import com.resumeanalyzer.model.Resume;
 import com.resumeanalyzer.repository.ResumeRepository;
+import com.resumeanalyzer.service.GeminiService;
+import com.resumeanalyzer.service.ResumeAnalyzerService;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.*;
+import java.util.Map;
 
-@CrossOrigin(origins = "*")
 @RestController
+@RequestMapping("/api/resume")
+@CrossOrigin(origins="*")
 public class ResumeController {
 
     @Autowired
     private ResumeRepository resumeRepository;
 
-    @GetMapping("/")
-    public String home() {
-        return "AI Resume Analyzer Running Successfully!";
-    }
+    @Autowired
+    private ResumeAnalyzerService resumeAnalyzerService;
+
+    @Autowired
+    private GeminiService geminiService;
 
     @PostMapping("/analyze")
-    public Map<String, Object> analyze(@RequestBody Map<String, String> payload) {
-        String resumeText = payload.get("resumeText");
+    public Map<String,Object> analyzeResume(@RequestBody Map<String,String> request){
 
-        // Save resume into database
-        Resume resume = new Resume();
+        String resumeText=request.get("resumeText");
+
+        Resume resume=new Resume();
+
         resume.setResumeText(resumeText);
+
+        Map<String,Object> result=
+                resumeAnalyzerService.analyzeResume(resumeText);
+
+        resume.setAtsScore((Integer)result.get("atsScore"));
+
+        resume.setSkills(result.get("skillsFound").toString());
+
+        resume.setMissingSkills(result.get("missingSkills").toString());
+
+        resume.setSuggestions(result.get("suggestions").toString());
+
         resumeRepository.save(resume);
 
-        // Simple skill extraction
-        List<String> skills = new ArrayList<>();
-        if (resumeText.toLowerCase().contains("java")) skills.add("Java");
-        if (resumeText.toLowerCase().contains("spring boot")) skills.add("Spring Boot");
-        if (resumeText.toLowerCase().contains("mysql")) skills.add("MySQL");
-        if (resumeText.toLowerCase().contains("rest")) skills.add("REST APIs");
-        if (resumeText.toLowerCase().contains("hibernate")) skills.add("Hibernate");
+        return result;
 
-        Map<String, Object> response = new HashMap<>();
-        response.put("message", "Resume saved successfully");
-        response.put("skills", skills);
-
-        return response;
     }
-}
 
+    @PostMapping("/match")
+    public Map<String,Object> matchResume(@RequestBody Map<String,String> request){
+
+        return resumeAnalyzerService.matchResume(
+
+                request.get("resume"),
+
+                request.get("jobDescription")
+
+        );
+
+    }
+
+    @PostMapping("/gemini")
+    public String gemini(@RequestBody Map<String,String> request){
+
+        return geminiService.analyzeResume(
+
+                request.get("resumeText")
+
+        );
+
+    }
+
+}

@@ -1,0 +1,15 @@
+com\resumeanalyzer\repository\UserRepository.class
+com\resumeanalyzer\dto\Content.class
+com\resumeanalyzer\ResumeAnalyzerApplication.class
+com\resumeanalyzer\service\ResumeAnalyzerService.class
+com\resumeanalyzer\dto\GeminiRequest.class
+com\resumeanalyzer\service\ResumeService.class
+com\resumeanalyzer\controller\AuthController.class
+com\resumeanalyzer\repository\ResumeRepository.class
+com\resumeanalyzer\controller\ResumeController.class
+com\resumeanalyzer\service\AuthService.class
+com\resumeanalyzer\service\GeminiService.class
+com\resumeanalyzer\model\Resume.class
+com\resumeanalyzer\dto\Part.class
+com\resumeanalyzer\model\User.class
+com\resumeanalyzer\service\UserService.class
